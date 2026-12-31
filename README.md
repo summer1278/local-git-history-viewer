@@ -37,4 +37,4 @@ The server only binds to `127.0.0.1`. Git commands use argument arrays rather th
 
 ## Author
 
-Xia Cui [x.cui@mmu.ac.uk](mailto:x.cui@mmu.ac.uk)
+Xia Cui ([x.cui@mmu.ac.uk](mailto:x.cui@mmu.ac.uk))
