@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10110f" />
+    <title>Local Git History</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Local Git History home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Local Git History</span>
+      </a>
+      <span class="local-badge"><i></i> Local only</span>
+    </header>
+
+    <main class="app-shell">
+      <aside class="sidebar">
+        <form id="repository-form" class="repository-form">
+          <label for="repository-path">Repository</label>
+          <div class="path-control">
+            <input id="repository-path" autocomplete="off" spellcheck="false" />
+            <button type="submit" title="Open repository" aria-label="Open repository">→</button>
+          </div>
+          <div class="repository-actions">
+            <button id="browse-repository" class="secondary-button" type="button">Browse folders</button>
+            <span id="drop-folder" class="drop-folder" tabindex="0" role="button">
+              or drop a folder
+            </span>
+          </div>
+          <button id="clear-project" class="clear-project" type="button">Clear project</button>
+        </form>
+
+        <section class="repo-summary">
+          <div class="repo-icon">⌘</div>
+          <div>
+            <h1 id="repository-name">Opening repository…</h1>
+            <p id="repository-branch">—</p>
+          </div>
+        </section>
+
+        <nav class="branch-nav" aria-label="Branches">
+          <div class="section-heading">
+            <span>Branches</span>
+            <span id="branch-count">0</span>
+          </div>
+          <div id="branch-list" class="branch-list"></div>
+        </nav>
+      </aside>
+
+      <section class="history-panel">
+        <div class="history-toolbar">
+          <div>
+            <p class="eyebrow">History</p>
+            <h2 id="history-title">All branches</h2>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Search commits" autocomplete="off" />
+          </label>
+        </div>
+        <div id="commit-list" class="commit-list" aria-live="polite"></div>
+        <button id="load-more" class="load-more" hidden>Load more commits</button>
+      </section>
+
+      <section class="detail-panel" aria-live="polite">
+        <div id="detail-empty" class="detail-empty">
+          <div class="empty-graphic" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <h2>Select a commit</h2>
+          <p>Choose a commit to inspect its changes and file diff.</p>
+        </div>
+        <div id="commit-detail" class="commit-detail" hidden></div>
+      </section>
+    </main>
+
+    <dialog id="folder-dialog" class="folder-dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Local folders</p>
+          <h2>Choose a repository</h2>
+        </div>
+        <button id="close-folder-dialog" class="dialog-close" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="folder-location-form" class="folder-location-form">
+        <button id="folder-up" type="button" title="Parent folder" aria-label="Parent folder">↑</button>
+        <input id="folder-location" aria-label="Folder path" spellcheck="false" />
+        <button type="submit">Go</button>
+      </form>
+      <div id="folder-list" class="folder-list"></div>
+      <div class="dialog-footer">
+        <span id="folder-status">Navigate to a project, then open it.</span>
+        <button id="open-folder" class="primary-button" type="button">Open repository</button>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="alert" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
