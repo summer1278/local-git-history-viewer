@@ -11,7 +11,7 @@ A lightweight, dependency-free web interface for exploring a local Git repositor
 
 ```powershell
 npm instal
-``
+```
 
 ## Run
 
