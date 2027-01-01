@@ -7,6 +7,12 @@ A lightweight, dependency-free web interface for exploring a local Git repositor
 - Node.js 18 or newer
 - Git available on `PATH`
 
+## Install
+
+```powershell
+npm instal
+``
+
 ## Run
 
 ```powershell
