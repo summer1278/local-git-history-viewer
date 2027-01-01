@@ -10,7 +10,7 @@ A lightweight, dependency-free web interface for exploring a local Git repositor
 ## Install
 
 ```powershell
-npm instal
+npm install
 ```
 
 ## Run
